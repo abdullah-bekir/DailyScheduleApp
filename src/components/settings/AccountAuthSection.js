@@ -6,6 +6,7 @@ import { Alert, StyleSheet, Text, View } from 'react-native';
 import PrimaryButton from '../common/PrimaryButton';
 import { useSupabaseSession } from '../../context/SupabaseContext';
 import { useTheme } from '../../context/ThemeContext';
+import useDeleteAccount from './useDeleteAccount';
 
 function createStyles(colors) {
   return StyleSheet.create({
@@ -35,6 +36,13 @@ function createStyles(colors) {
       borderWidth: 1,
       borderColor: colors.border,
     },
+    deleteBlock: {
+      gap: 10,
+      marginTop: 6,
+      paddingTop: 14,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+    },
     sessionText: {
       flex: 1,
       gap: 3,
@@ -61,6 +69,7 @@ export default function AccountAuthSection() {
   const { supabaseConfigured, authReady, username, userEmail, isRegistered, signOutForLogin } =
     useSupabaseSession();
   const [busy, setBusy] = useState(false);
+  const onDeleteAccount = useDeleteAccount();
 
   if (!supabaseConfigured) {
     return <Text style={styles.hint}>{t('settings.accountNotConfigured')}</Text>;
@@ -118,6 +127,15 @@ export default function AccountAuthSection() {
         }}
         disabled={busy}
       />
+      <View style={styles.deleteBlock}>
+        <Text style={styles.hint}>{t('settings.dataDeleteDetail')}</Text>
+        <PrimaryButton
+          title={t('settings.deleteCloudBtn')}
+          variant="outline"
+          onPress={onDeleteAccount}
+          disabled={busy}
+        />
+      </View>
     </View>
   );
 }

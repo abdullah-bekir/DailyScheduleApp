@@ -12,6 +12,7 @@ import SettingsSectionCard from '../components/settings/SettingsSectionCard';
 import SettingsSubscriptionSection from '../components/settings/SettingsSubscriptionSection';
 import SettingsToggleRow from '../components/settings/SettingsToggleRow';
 import useSyncStatus from '../components/settings/useSyncStatus';
+import useDeleteAccount from '../components/settings/useDeleteAccount';
 import { PRIVACY_POLICY_URL, SUPPORT_EMAIL } from '../constants/legalUrls';
 import { useAppSettings } from '../context/AppSettingsContext';
 import { useLocale } from '../context/LocaleContext';
@@ -223,7 +224,7 @@ export default function SettingsDetailScreen({ route, navigation }) {
     setDailyPlanGoal,
     setNotificationsEnabled,
   } = useAppSettings();
-  const { retryCloudSync, resetAllTaskData, deleteCloudAccountAndData } = useTasks();
+  const { retryCloudSync, resetAllTaskData } = useTasks();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const syncStatus = useSyncStatus();
   const [syncBusy, setSyncBusy] = useState(false);
@@ -296,27 +297,7 @@ export default function SettingsDetailScreen({ route, navigation }) {
     );
   }, [resetAllTaskData, t]);
 
-  const onDeleteCloudAccount = useCallback(() => {
-    if (!supabaseConfigured) {
-      Alert.alert(t('settings.deleteCloudTitle'), t('settings.syncLocalDetail'));
-      return;
-    }
-    Alert.alert(t('settings.deleteCloudTitle'), t('settings.deleteCloudBody', { store: storeName }), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('settings.deleteCloudConfirm'),
-        style: 'destructive',
-        onPress: async () => {
-          const ok = await deleteCloudAccountAndData();
-          if (ok) {
-            Alert.alert(t('settings.legalTitle'), t('settings.deleteCloudSuccess'), [{ text: t('common.ok') }]);
-          } else {
-            Alert.alert(t('settings.syncError'), t('settings.deleteCloudFailed'));
-          }
-        },
-      },
-    ]);
-  }, [deleteCloudAccountAndData, storeName, supabaseConfigured, t]);
+  const onDeleteCloudAccount = useDeleteAccount();
 
   const renderSection = () => {
     switch (section) {
