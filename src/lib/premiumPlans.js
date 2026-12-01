@@ -2,8 +2,9 @@ import Purchases from 'react-native-purchases';
 
 /** RevenueCat offering boş olsa bile Play / App Store product id'leri (Android ile aynı isimler). */
 export function getConfiguredProductIds(extra = {}) {
-  const monthly = String(extra.revenueCatProductIdMonthly ?? 'planly_premium_monthly').trim();
-  const annual = String(extra.revenueCatProductIdAnnual ?? 'planly_premium_annual').trim();
+  // `||`: .env'deki boş satır ("...PRODUCT_MONTHLY=") varsayılanı iptal etmesin.
+  const monthly = String(extra.revenueCatProductIdMonthly || 'planly_premium_monthly').trim();
+  const annual = String(extra.revenueCatProductIdAnnual || 'planly_premium_annual').trim();
   return { monthly, annual };
 }
 

@@ -17,6 +17,8 @@ export default ({ config }) => ({
         androidAppId:
           process.env.EXPO_PUBLIC_ADMOB_ANDROID_APP_ID || 'ca-app-pub-3940256099942544~3347511713',
         iosAppId: process.env.EXPO_PUBLIC_ADMOB_IOS_APP_ID || 'ca-app-pub-3940256099942544~1458002511',
+        // Reklamlar kapalıyken AdMob SDK açılışta ölçüm verisi toplamasın.
+        delayAppMeasurementInit: true,
       },
     ],
   ],
@@ -54,9 +56,9 @@ export default ({ config }) => ({
     revenueCatApiKeyIOS: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '',
     revenueCatEntitlementId: process.env.EXPO_PUBLIC_REVENUECAT_ENTITLEMENT_ID ?? 'premium',
     revenueCatProductIdMonthly:
-      process.env.EXPO_PUBLIC_REVENUECAT_PRODUCT_MONTHLY ?? 'planly_premium_monthly',
+      process.env.EXPO_PUBLIC_REVENUECAT_PRODUCT_MONTHLY || 'planly_premium_monthly',
     revenueCatProductIdAnnual:
-      process.env.EXPO_PUBLIC_REVENUECAT_PRODUCT_ANNUAL ?? 'planly_premium_annual',
+      process.env.EXPO_PUBLIC_REVENUECAT_PRODUCT_ANNUAL || 'planly_premium_annual',
     /** Reklamları göstermek için EXPO_PUBLIC_ADS_UI_ENABLED=true (varsayılan kapalı) */
     adsUiEnabled: process.env.EXPO_PUBLIC_ADS_UI_ENABLED === 'true',
     /** Tam ekran interstitial: en az bu kadar dakika arayla (4–120, varsayılan 15) */

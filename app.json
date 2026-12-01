@@ -28,11 +28,10 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "buildNumber": "41",
+      "buildNumber": "42",
       "bundleIdentifier": "com.abdullahbekir.DailyscheduleApp",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSUserTrackingUsageDescription": "Reklamları kişiselleştirmek için kullanılabilir. İzin vermezseniz reklamlar yine gösterilebilir.",
         "NSUserNotificationsUsageDescription": "Günlük plan hatırlatıcısı göndermek için bildirim izni gerekir. Kapattığınızda bildirim gelmez."
       }
     },
